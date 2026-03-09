@@ -10,8 +10,6 @@ export function useAdminLogin() {
       if (!actor) throw new Error("Not connected");
       const ok = await actor.adminLogin(password);
       if (!ok) return false;
-      // Register this local Ed25519 identity as admin in the backend
-      await actor._initializeAccessControlWithSecret(password);
       return true;
     },
     onSuccess: () => {

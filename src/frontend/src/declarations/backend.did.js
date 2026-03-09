@@ -26,7 +26,7 @@ export const UserProfile = IDL.Record({ 'name' : IDL.Text });
 export const idlService = IDL.Service({
   '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
   'addLink' : IDL.Func([IDL.Text, IDL.Text, IDL.Text], [IDL.Nat], []),
-  'adminLogin' : IDL.Func([IDL.Text], [IDL.Bool], ['query']),
+  'adminLogin' : IDL.Func([IDL.Text], [IDL.Bool], []),
   'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
   'deleteLink' : IDL.Func([IDL.Nat], [], []),
   'getActiveLinks' : IDL.Func([], [IDL.Vec(Link)], ['query']),
@@ -66,7 +66,7 @@ export const idlFactory = ({ IDL }) => {
   return IDL.Service({
     '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
     'addLink' : IDL.Func([IDL.Text, IDL.Text, IDL.Text], [IDL.Nat], []),
-    'adminLogin' : IDL.Func([IDL.Text], [IDL.Bool], ['query']),
+    'adminLogin' : IDL.Func([IDL.Text], [IDL.Bool], []),
     'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
     'deleteLink' : IDL.Func([IDL.Nat], [], []),
     'getActiveLinks' : IDL.Func([], [IDL.Vec(Link)], ['query']),
